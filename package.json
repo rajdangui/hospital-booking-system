@@ -1,0 +1,14 @@
+{
+  "name": "hospital-booking-system",
+  "version": "1.0.0",
+  "description": "Full-stack hospital appointment booking system",
+  "scripts": {
+    "install:all": "cd backend && npm install && cd ../frontend && npm install",
+    "dev:backend": "cd backend && npm run dev",
+    "dev:frontend": "cd frontend && npm start",
+    "start:backend": "cd backend && npm start",
+    "build:frontend": "cd frontend && npm run build",
+    "db:setup": "mysql -u root -p < database/schema.sql"
+  },
+  "private": true
+}

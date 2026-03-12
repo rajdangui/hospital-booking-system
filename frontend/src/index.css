@@ -1,0 +1,98 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=JetBrains+Mono:wght@400;500&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+*, *::before, *::after { box-sizing: border-box; }
+
+:root {
+  --color-primary: #4a7850;
+  --color-primary-dark: #2e4d34;
+  --color-accent: #ffd060;
+  --color-surface: #ffffff;
+  --color-bg: #f6f8f6;
+}
+
+body {
+  margin: 0;
+  font-family: 'DM Sans', sans-serif;
+  background-color: var(--color-bg);
+  color: #1e3124;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #e2ebe2; }
+::-webkit-scrollbar-thumb { background: #9ab89e; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #4a7850; }
+
+/* Page transitions */
+.page-enter {
+  opacity: 0;
+  transform: translateY(12px);
+}
+.page-enter-active {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 400ms ease, transform 400ms ease;
+}
+
+/* Card hover effect */
+.card-hover {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.card-hover:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 32px -8px rgba(74, 120, 80, 0.18);
+}
+
+/* Status badges */
+.badge-pending   { background: #fff8e1; color: #b45309; border: 1px solid #fcd34d; }
+.badge-confirmed { background: #ecfdf5; color: #065f46; border: 1px solid #6ee7b7; }
+.badge-completed { background: #eff6ff; color: #1d4ed8; border: 1px solid #93c5fd; }
+.badge-cancelled { background: #fef2f2; color: #991b1b; border: 1px solid #fca5a5; }
+
+/* Input focus ring */
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(74, 120, 80, 0.15);
+}
+
+/* Gradient bg for hero */
+.hero-gradient {
+  background: linear-gradient(135deg, #1e3124 0%, #2e4d34 40%, #396040 100%);
+}
+
+/* Glass card */
+.glass {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+/* Slot grid */
+.slot-available {
+  border: 1.5px solid #9ab89e;
+  background: #f4f7f4;
+  color: #2e4d34;
+  transition: all 0.15s ease;
+}
+.slot-available:hover {
+  border-color: #4a7850;
+  background: #e2ebe2;
+}
+.slot-selected {
+  border: 1.5px solid #4a7850;
+  background: #4a7850;
+  color: white;
+}
+.slot-booked {
+  border: 1.5px solid #e5e7eb;
+  background: #f9fafb;
+  color: #9ca3af;
+  cursor: not-allowed;
+  text-decoration: line-through;
+}
